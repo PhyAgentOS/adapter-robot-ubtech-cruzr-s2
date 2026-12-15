@@ -1,0 +1,18 @@
+# Real homomorphic control template (Forge 2 / Dora 1.0.1) — awaiting physical hardware
+nodes:
+  - id: safety_clip
+    path: ../../02_dora_tests/node_python.sh
+    args: "./safety_clip.py"
+    inputs:
+      raw_action: master_source/action
+    outputs:
+      - safe_action
+
+  - id: cruzr_s2_follower
+    path: ../../02_dora_tests/node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../../config/cruzr_s2_real.yaml.example"
+    inputs:
+      tick: dora/timer/millis/20
+      action: safety_clip/safe_action
+    outputs:
+      - state

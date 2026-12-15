@@ -1,0 +1,41 @@
+# Forge 2 / Dora 1.0.1 full-body 26-DOF node test (§9.2)
+# Exercises all four handbook test roles:
+#   robot_state_publisher, robot_action_subscriber, end_effector_test, camera_topic_test
+nodes:
+  - id: robot_state_publisher
+    path: ./node_python.sh
+    args: "./robot_state_publisher.py --backend mujoco --enable-output --enable-chassis"
+    inputs:
+      tick: dora/timer/millis/50
+      action/body: robot_action_subscriber/action
+      action/gripper: end_effector_test/action
+      locomotion_command: robot_action_subscriber/locomotion_command
+    outputs:
+      - state
+
+  - id: robot_action_subscriber
+    path: ./node_python.sh
+    args: "./robot_action_subscriber.py"
+    inputs:
+      tick: dora/timer/millis/250
+      state: robot_state_publisher/state
+    outputs:
+      - action
+      - locomotion_command
+
+  - id: end_effector_test
+    path: ./node_python.sh
+    args: "./end_effector_test.py"
+    inputs:
+      tick: dora/timer/millis/400
+      state: robot_state_publisher/state
+    outputs:
+      - action
+
+  - id: camera_topic_test
+    path: ./node_python.sh
+    args: "./camera_topic_test.py"
+    inputs:
+      tick: dora/timer/millis/400
+    outputs:
+      - image

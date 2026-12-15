@@ -1,0 +1,15 @@
+[project]
+name = "robots-ubtech-cruzr-s2-node"
+version = "2.0.0"
+description = "Bundled PAOS Forge 2 Node manifest for UBTECH Cruzr S2 (26-DOF + MuJoCo + Gateway ToolEndpoint)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dora-rs==1.0.1",
+    "forge-common>=2.1.0,<3",
+    "forge-msgs>=2.1.0,<3",
+    "forge-robot>=2.0.0,<3",
+    "forge-tool[dora]>=2.1.0,<3",
+    "mujoco>=3.3.0",
+    "numpy>=2,<3",
+    "pyyaml>=6.0",
+]

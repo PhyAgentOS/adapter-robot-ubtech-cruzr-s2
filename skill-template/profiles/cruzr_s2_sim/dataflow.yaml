@@ -1,0 +1,24 @@
+# UBTECH Cruzr S2 MuJoCo simulation Dora 1.x dataflow (PAOS Forge 2 Registry Nodes)
+nodes:
+  - id: gateway
+    path: ${FORGE_RUNTIME_BIN}/gateway
+    args: --config gateway.yaml
+    inputs:
+      tick: dora/timer/millis/50
+      cruzr_tool_in:
+        source: cruzr_s2/tool_out
+        queue_size: 1000
+    outputs:
+      - tool_response
+      - cruzr_tool_out
+
+  - id: cruzr_s2
+    path: ${FORGE_RUNTIME_BIN}/robots_ubtech_cruzr_s2
+    args: serve-tools --config ${PAOS_SKILL_ROOT}/profiles/cruzr_s2_sim/cruzr_s2.yaml
+    inputs:
+      tick: dora/timer/millis/50
+      tool_in:
+        source: gateway/cruzr_tool_out
+        queue_size: 1000
+    outputs:
+      - tool_out

@@ -1,0 +1,18 @@
+# VR Teleoperation Real Hardware Template (Forge 2 / Dora 1.0.1) — awaiting physical robot & VR headset
+nodes:
+  - id: safety_clip
+    path: ../../02_dora_tests/node_python.sh
+    args: "../homomorphic_control/safety_clip.py"
+    inputs:
+      raw_action: vr_ik_node/action
+    outputs:
+      - safe_action
+
+  - id: cruzr_s2_real
+    path: ../../02_dora_tests/node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../../config/cruzr_s2_real.yaml.example"
+    inputs:
+      tick: dora/timer/millis/20
+      action: safety_clip/safe_action
+    outputs:
+      - state

@@ -1,0 +1,69 @@
+# UBTECH Cruzr S2 (cruzr_s2_v1) — Default Safe Configuration (PAOS Forge 2)
+# Copy to config/robot.yaml and adjust for your deployment.
+
+robot:
+  name: ubtech_cruzr_s2
+  model: cruzr_s2_v1
+  dof: 26
+  backend: mock          # mock | mujoco | bridge
+  control_dt_sec: 0.02   # 50 Hz
+
+simulation:
+  mjcf_path: assets/mjcf/scene.xml
+
+bridge:
+  host: 192.168.100.10
+  port: 18080
+  timeout_sec: 2.0
+
+safety:
+  profile: safe                  # safe | urdf_full
+  output_enabled: false          # MUST explicitly enable before commanding actuators
+  chassis_output_enabled: false  # MUST explicitly enable before moving mobile base
+  step_guard_mode: clamp         # clamp | reject
+  max_joint_step_rad: 0.20
+  max_gripper_step_m: 0.015
+  max_torso_pitch_rad: 0.25      # |lifter_pitch_1 + lifter_pitch_2 + lifter_pitch_3| <= 0.25 rad
+
+locomotion:
+  drive_type: differential
+  wheel_radius_m: 0.133
+  wheel_track_m: 0.540
+  max_vx_mps: 0.80
+  max_vy_mps: 0.00
+  max_wz_rps: 1.00
+
+joints:
+  wheels:
+    - driving_wheel_left_joint
+    - driving_wheel_right_joint
+  lifter_waist:
+    - lifter_pitch_1_joint
+    - lifter_pitch_2_joint
+    - lifter_pitch_3_joint
+    - waist_yaw_joint
+  head:
+    - head_yaw_joint
+    - head_pitch_joint
+  left_arm:
+    - L_shoulder_pitch_joint
+    - L_shoulder_roll_joint
+    - L_shoulder_yaw_joint
+    - L_elbow_roll_joint
+    - L_elbow_yaw_joint
+    - L_wrist_pitch_joint
+    - L_wrist_roll_joint
+  left_gripper:
+    - L_finger1_joint
+    - L_finger2_joint
+  right_arm:
+    - R_shoulder_pitch_joint
+    - R_shoulder_roll_joint
+    - R_shoulder_yaw_joint
+    - R_elbow_roll_joint
+    - R_elbow_yaw_joint
+    - R_wrist_pitch_joint
+    - R_wrist_roll_joint
+  right_gripper:
+    - R_finger1_joint
+    - R_finger2_joint
