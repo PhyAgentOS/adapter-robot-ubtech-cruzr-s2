@@ -1,0 +1,34 @@
+[project]
+name = "robots-ubtech-cruzr-s2"
+version = "2.0.0"
+description = "PhyAgentOS Forge 2 full-body robot driver and Dora node for UBTECH Cruzr S2 (26-DOF wheeled dual-arm humanoid)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "PhyAgentOS Contributors" }]
+keywords = ["robot", "ubtech", "cruzr-s2", "humanoid", "dora", "forge", "robotics", "mujoco"]
+dependencies = [
+    "dora-rs==1.0.1",
+    "forge-common>=2.1.0,<3",
+    "forge-msgs>=2.1.0,<3",
+    "forge-robot>=2.0.0,<3",
+    "forge-tool[dora]>=2.1.0,<3",
+    "numpy>=2,<3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "mujoco>=3.3.0",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+robots-ubtech-cruzr-s2 = "robots_ubtech_cruzr_s2.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robots_ubtech_cruzr_s2"]

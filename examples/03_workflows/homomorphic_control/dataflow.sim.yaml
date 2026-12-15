@@ -1,0 +1,29 @@
+# Forge 2 / Dora 1.0.1 homomorphic control simulation workflow (leader -> safety_clip -> MuJoCo follower)
+nodes:
+  - id: master_source
+    path: ../../02_dora_tests/node_python.sh
+    args: "../sim_basic_motion/sweep_action_source.py"
+    inputs:
+      tick: dora/timer/millis/200
+      state: cruzr_s2_follower/state
+    outputs:
+      - action
+      - locomotion_command
+
+  - id: safety_clip
+    path: ../../02_dora_tests/node_python.sh
+    args: "./safety_clip.py"
+    inputs:
+      raw_action: master_source/action
+    outputs:
+      - safe_action
+
+  - id: cruzr_s2_follower
+    path: ../../02_dora_tests/node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../../config/cruzr_s2_sim.yaml.example"
+    inputs:
+      tick: dora/timer/millis/20
+      action: safety_clip/safe_action
+      locomotion_command: master_source/locomotion_command
+    outputs:
+      - state

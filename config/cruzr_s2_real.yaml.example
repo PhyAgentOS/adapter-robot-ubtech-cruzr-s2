@@ -1,0 +1,27 @@
+# UBTECH Cruzr S2 — Real Hardware Bridge Template (PAOS Forge 2)
+# NOTE: No physical Cruzr S2 hardware is attached yet. Keep output_enabled=false
+# and chassis_output_enabled=false during initial read-only bring-up.
+
+robot:
+  name: ubtech_cruzr_s2_real
+  model: cruzr_s2_v1
+  backend: bridge
+  control_dt_sec: 0.02
+
+bridge:
+  host: 192.168.100.10
+  port: 18080
+  timeout_sec: 2.0
+
+safety:
+  profile: safe
+  output_enabled: false
+  chassis_output_enabled: false
+  step_guard_mode: clamp
+  max_joint_step_rad: 0.08
+  max_gripper_step_m: 0.008
+  max_torso_pitch_rad: 0.15
+
+locomotion:
+  max_vx_mps: 0.30
+  max_wz_rps: 0.40

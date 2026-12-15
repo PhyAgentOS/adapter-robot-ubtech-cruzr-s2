@@ -1,0 +1,21 @@
+# Forge 2 / Dora 1.0.1 full-body 26-DOF MuJoCo closed-loop simulation workflow
+nodes:
+  - id: cruzr_s2_sim
+    path: ../../02_dora_tests/node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../../config/cruzr_s2_sim.yaml.example"
+    inputs:
+      tick: dora/timer/millis/20
+      action: sweep_source/action
+      locomotion_command: sweep_source/locomotion_command
+    outputs:
+      - state
+
+  - id: sweep_source
+    path: ../../02_dora_tests/node_python.sh
+    args: "./sweep_action_source.py"
+    inputs:
+      tick: dora/timer/millis/200
+      state: cruzr_s2_sim/state
+    outputs:
+      - action
+      - locomotion_command

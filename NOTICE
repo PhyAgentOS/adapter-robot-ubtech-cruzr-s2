@@ -1,0 +1,5 @@
+adapter-robot-ubtech-cruzr-s2
+Copyright 2026 PhyAgentOS Contributors
+
+This product includes software developed under the PhyAgentOS project.
+Robot URDF and mesh assets are derived from UBTECH Robotics `cruzr_s2_description` (Apache-2.0).

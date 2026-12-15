@@ -1,0 +1,48 @@
+manifest_version: 2
+forge_version: "2"
+name: ubtech-cruzr-s2
+version: "2.0.0"
+description: >-
+  UBTECH Cruzr S2 (cruzr_s2_v1) 26-DOF wheeled dual-arm humanoid PAOS Forge 2
+  Skill backed by published Forge 2 Registry Nodes (gateway 2.0.3 +
+  robots_ubtech_cruzr_s2 2.0.0 MuJoCo & full-body driver exposing
+  robot.read_state, motion.move_joints, motion.set_base_twist, and
+  gripper.set_opening).
+skill_document: SKILL.md
+gateway_url: http://127.0.0.1:19005
+required_tools:
+  - robot.read_state
+  - motion.move_joints
+  - motion.set_base_twist
+  - gripper.set_opening
+profiles:
+  cruzr_s2_sim:
+    dataflow: profiles/cruzr_s2_sim/dataflow.yaml
+    startup_timeout_s: 60
+    required_binaries:
+      - gateway
+      - robots_ubtech_cruzr_s2
+    required_assets:
+      - profiles/cruzr_s2_sim/gateway.yaml
+      - profiles/cruzr_s2_sim/cruzr_s2.yaml
+    required_environment: []
+    environment: {}
+artifacts:
+  resolver: registry
+  nodes:
+    gateway:
+      artifact_id: gateway-2.0.3-linux-x86_64
+      version: "2.0.3"
+      platform: linux
+      arch: x86_64
+      artifact_type: executable_tar_gz
+      entrypoint: gateway
+      sha256: "42e4f9c23cf30d5f01344232ff174e51e22f74a82aa4ec192a640eb167b0e79c"
+    robots_ubtech_cruzr_s2:
+      artifact_id: robots_ubtech_cruzr_s2-2.0.0-linux-x86_64
+      version: "2.0.0"
+      platform: linux
+      arch: x86_64
+      artifact_type: directory_tar_gz
+      entrypoint: robots_ubtech_cruzr_s2
+      sha256: "1660fbfa2d32c2713470cec262b4ac320ca4f166ad0247f4c921d8b0bc053ebf"
