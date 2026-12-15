@@ -1,0 +1,16 @@
+# Real UBTECH Cruzr S2 basic motion template (Forge 2 / Dora 1.0.1)
+# Keep output_enabled=false & chassis_output_enabled=false until on-site hardware check passes.
+nodes:
+  - id: cruzr_s2_real
+    path: ../../02_dora_tests/node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../../config/cruzr_s2_real.yaml.example"
+    inputs:
+      tick: dora/timer/millis/20
+    outputs:
+      - state
+
+  - id: state_monitor
+    path: ../../02_dora_tests/node_python.sh
+    args: "../../02_dora_tests/state_echo_sink.py"
+    inputs:
+      state: cruzr_s2_real/state

@@ -1,0 +1,25 @@
+# Hardware & Model Manifest — UBTECH Cruzr S2 (cruzr_s2_v1)
+
+robot:
+  vendor: UBTECH Robotics (优必选)
+  model: Cruzr S2 (cruzr_s2_v1)
+  category: wheeled_dual_arm_humanoid
+  standing_height_m: 1.7728
+  urdf_total_mass_kg: 176.78
+  rated_dual_arm_payload_kg: 15.0
+  rated_single_arm_payload_kg: 7.5
+  active_dof: 26
+  passive_dof: 16
+  groups:
+    wheels: 2
+    lifter_waist: 4
+    head: 2
+    left_arm: 7
+    left_gripper: 2
+    right_arm: 7
+    right_gripper: 2
+  end_effectors:
+    left: PGC parallel gripper + 6-axis F/T sensor (L_sixforce_link)
+    right: PGC parallel gripper + 6-axis F/T sensor (R_sixforce_link)
+  physical_hardware_available: false
+  verification_mode: simulation_only_until_hardware_arrival

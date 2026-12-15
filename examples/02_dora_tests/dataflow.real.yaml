@@ -1,0 +1,16 @@
+# Forge 2 / Dora 1.0.1 real-hardware read-only state test template (bridge backend)
+# Requires a physical UBTECH Cruzr S2 TCP JSON bridge; output_enabled remains false.
+nodes:
+  - id: cruzr_s2_driver
+    path: ./node_python.sh
+    args: "-m robots_ubtech_cruzr_s2.main run --config ../../config/cruzr_s2_real.yaml.example"
+    inputs:
+      tick: dora/timer/millis/100
+    outputs:
+      - state
+
+  - id: state_sink
+    path: ./node_python.sh
+    args: "./state_echo_sink.py"
+    inputs:
+      state: cruzr_s2_driver/state

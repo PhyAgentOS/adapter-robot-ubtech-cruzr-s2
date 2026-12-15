@@ -1,0 +1,20 @@
+# VR Teleoperation Configuration Template (UBTECH Cruzr S2 — Dual 7-DOF Arms)
+# Status: Not yet calibrated on physical hardware (simulation template only).
+
+vr_teleop:
+  enabled: false
+  headset_frame: xr_origin
+  robot_base_frame: torso_link
+  # Axis mapping from OpenXR (+X right, +Y up, -Z forward) to robot base (+X forward, +Y left, +Z up)
+  rotation_matrix:
+    - [0.0, 0.0, -1.0]
+    - [-1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+  position_scale: [1.0, 1.0, 1.0]
+  # Wrist flange -> PGC gripper fingertip offsets from cruzr_s2_v1.urdf (see docs/mdh.md)
+  left_t_ee_m:  [0.0, 0.0, 0.22048]
+  right_t_ee_m: [0.0, 0.0, 0.22048]
+  deadman_button: grip_trigger
+  max_linear_vel_mps: 0.25
+  max_angular_vel_rps: 0.80
+  calibration_status: uncalibrated_template

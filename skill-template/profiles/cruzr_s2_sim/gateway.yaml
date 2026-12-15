@@ -1,0 +1,147 @@
+# Forge Gateway configuration for UBTECH Cruzr S2 (Forge 2 / gateway 2.0.3)
+# Port 19005 avoids collision with duck (19002), grasp-direct (19003), and hans-e05 (19004).
+
+host: 127.0.0.1
+port: 19005
+joint_order: []
+image_input_ids: []
+
+readiness:
+  require_proprio_state: false
+  require_images: false
+
+tools:
+  enabled: true
+  lease_ttl_ms: 10000
+  invoke_timeout_ms: 60000
+  request_input_id: tool_request
+  response_output_id: tool_response
+
+  specs:
+    - tool_id: robot.read_state
+      implementation_id: robot.ubtech_cruzr_s2
+      endpoint_id: robot.ubtech_cruzr_s2
+      operation: read_state
+      semantics: query
+      description: >-
+        Read current UBTECH Cruzr S2 26-DOF full-body state (wheels, coupled
+        lifter, waist, head, left/right 7-DOF arms, left/right PGC grippers).
+      input_schema:
+        type: object
+        additionalProperties: false
+        properties: {}
+      output_schema:
+        type: object
+        additionalProperties: false
+        required: [model, backend, joint_count, name, position, velocity, output_enabled, chassis_output_enabled]
+        properties:
+          model: {type: string}
+          backend: {type: string}
+          joint_count: {type: integer}
+          name: {type: array, items: {type: string}}
+          position: {type: array, items: {type: number}}
+          velocity: {type: array, items: {type: number}}
+          output_enabled: {type: boolean}
+          chassis_output_enabled: {type: boolean}
+      readiness: []
+      robot_frame_profile: &cruzr_frames
+        robot_id: ubtech_cruzr_s2
+        base_frame: base
+        tool_frame: tcp
+        frames:
+          cruzr_base: base
+          cruzr_tcp: tcp
+        directions:
+          forward: {frame: base, axis: x, sign: 1}
+          left: {frame: base, axis: y, sign: 1}
+          up: {frame: base, axis: z, sign: 1}
+
+    - tool_id: motion.move_joints
+      implementation_id: robot.ubtech_cruzr_s2
+      endpoint_id: robot.ubtech_cruzr_s2
+      operation: move_joints
+      semantics: action
+      description: >-
+        Move any subset or all 26 UBTECH Cruzr S2 joints with safe-limit
+        clipping, coupled lifter upright protection, and step guards.
+      input_schema:
+        type: object
+        additionalProperties: false
+        required: [targets]
+        properties:
+          targets:
+            type: object
+            additionalProperties: {type: number}
+          steps:
+            type: integer
+            minimum: 1
+            maximum: 100
+      output_schema:
+        type: object
+        additionalProperties: false
+        required: [targets, achieved, elapsed_s]
+        properties:
+          targets: {type: object, additionalProperties: {type: number}}
+          achieved: {type: object, additionalProperties: {type: number}}
+          elapsed_s: {type: number, minimum: 0}
+      readiness: []
+      robot_frame_profile: *cruzr_frames
+
+    - tool_id: motion.set_base_twist
+      implementation_id: robot.ubtech_cruzr_s2
+      endpoint_id: robot.ubtech_cruzr_s2
+      operation: set_base_twist
+      semantics: action
+      description: >-
+        Drive the Cruzr S2 differential mobile base with linear velocity vx_mps
+        and yaw rate wz_rps (wheel radius 0.133 m, track width 0.540 m).
+      input_schema:
+        type: object
+        additionalProperties: false
+        properties:
+          vx_mps: {type: number, minimum: -1.0, maximum: 1.0}
+          wz_rps: {type: number, minimum: -1.2, maximum: 1.2}
+          steps: {type: integer, minimum: 1, maximum: 50}
+      output_schema:
+        type: object
+        additionalProperties: false
+        required: [vx_mps, wz_rps, wheel_positions_rad, elapsed_s]
+        properties:
+          vx_mps: {type: number}
+          wz_rps: {type: number}
+          wheel_positions_rad: {type: array, minItems: 2, maxItems: 2, items: {type: number}}
+          elapsed_s: {type: number, minimum: 0}
+      readiness: []
+      robot_frame_profile: *cruzr_frames
+
+    - tool_id: gripper.set_opening
+      implementation_id: robot.ubtech_cruzr_s2
+      endpoint_id: robot.ubtech_cruzr_s2
+      operation: set_gripper
+      semantics: action
+      description: >-
+        Open or close the Cruzr S2 left, right, or both PGC parallel grippers
+        (opening_m in [0.0, 0.038] meters).
+      input_schema:
+        type: object
+        additionalProperties: false
+        required: [side, opening_m]
+        properties:
+          side: {type: string, enum: [left, right, both]}
+          opening_m: {type: number, minimum: 0.0, maximum: 0.038}
+      output_schema:
+        type: object
+        additionalProperties: false
+        required: [side, opening_m, finger_positions_m, elapsed_s]
+        properties:
+          side: {type: string}
+          opening_m: {type: number}
+          finger_positions_m: {type: object, additionalProperties: {type: number}}
+          elapsed_s: {type: number, minimum: 0}
+      readiness: []
+      robot_frame_profile: *cruzr_frames
+
+  providers:
+    - endpoint_id: robot.ubtech_cruzr_s2
+      input_id: cruzr_tool_in
+      output_id: cruzr_tool_out

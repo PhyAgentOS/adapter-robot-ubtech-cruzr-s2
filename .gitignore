@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.DS_Store
+._*
+*.mp4
+*.avi
+validation_output/*.mp4
+validation_output/*.jpg
+validation_output/*.png
+validation_output/*.jsonl
+out/
